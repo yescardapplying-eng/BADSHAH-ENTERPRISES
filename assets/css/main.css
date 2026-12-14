@@ -1,0 +1,313 @@
+/* ==========================================================================
+   Badshah Enterprises - Global Design System (main.css)
+   Pure Static CSS3 | Mobile-First | Brand Palette & Typography
+   ========================================================================== */
+
+:root {
+  /* Approved Brand Colours */
+  --color-navy: #10266D;
+  --color-navy-dark: #0A1A4D;
+  --color-blue: #0755C9;
+  --color-blue-dark: #05429E;
+  --color-yellow: #FFD600;
+  --color-yellow-hover: #EBC500;
+  --color-red: #D71920;
+  --color-white: #FFFFFF;
+  --color-grey: #F3F6FA;
+  --color-grey-mid: #E2E8F0;
+  --color-charcoal: #172033;
+  --color-text-muted: #4A5568;
+  --color-border: #DCE4F0;
+
+  /* Official WhatsApp Brand Greens (WCAG AA compliant pairing) */
+  --color-whatsapp: #25D366;
+  --color-whatsapp-dark: #0F7B47;
+  --color-whatsapp-darker: #0B5D35;
+
+  /* Typography */
+  --font-heading: 'Manrope', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+
+  /* Layout & Spacing */
+  --container-max: 1280px;
+  --gutter: 18px;
+  --section-py: 48px;
+  --header-height: 68px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 3px rgba(16, 38, 109, 0.06);
+  --shadow-sm: 0 4px 14px rgba(16, 38, 109, 0.07);
+  --shadow-md: 0 10px 28px rgba(16, 38, 109, 0.1);
+  --shadow-lg: 0 18px 44px rgba(16, 38, 109, 0.14);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-med: 300ms;
+  --dur-reveal: 620ms;
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.9375rem, 0.9rem + 0.25vw, 1.0625rem);
+  line-height: 1.65;
+  color: var(--color-charcoal);
+  background-color: var(--color-white);
+  overflow-x: clip;
+  padding-bottom: 68px; /* Space for mobile sticky bar */
+}
+
+img, svg, iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: var(--color-blue);
+  text-decoration: none;
+  transition: color var(--dur-fast) ease;
+}
+
+a:hover {
+  color: var(--color-navy);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 0.6em;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-charcoal);
+}
+
+h1 {
+  font-size: clamp(1.75rem, 1.3rem + 2.2vw, 3.35rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem);
+}
+
+h3 {
+  font-size: clamp(1.125rem, 1rem + 0.65vw, 1.55rem);
+  font-weight: 700;
+}
+
+h4 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+ul, ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.25rem;
+}
+
+li {
+  margin-bottom: 0.45rem;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 2000;
+  background: var(--color-yellow);
+  color: var(--color-navy);
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+/* Container & Section Layout */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-py);
+}
+
+.section--grey {
+  background-color: var(--color-grey);
+}
+
+.section--navy {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.section--navy h2,
+.section--navy h3,
+.section--navy p {
+  color: var(--color-white);
+}
+
+.section-header {
+  max-width: 720px;
+  margin-bottom: 2rem;
+}
+
+.section-header--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-blue);
+  margin-bottom: 0.65rem;
+}
+
+.section--navy .eyebrow,
+.hero--dark .eyebrow {
+  color: var(--color-yellow);
+}
+
+.lead {
+  font-size: clamp(1rem, 0.95rem + 0.35vw, 1.1875rem);
+  color: var(--color-text-muted);
+  max-width: 65ch;
+}
+
+.section--navy .lead {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.prose {
+  max-width: 72ch;
+}
+
+.prose h2 {
+  margin-top: 2rem;
+}
+
+.prose h3 {
+  margin-top: 1.5rem;
+}
+
+/* Grid Utilities */
+.grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.grid-2 {
+  grid-template-columns: 1fr;
+}
+
+.grid-3 {
+  grid-template-columns: 1fr;
+}
+
+.grid-4 {
+  grid-template-columns: 1fr;
+}
+
+/* Flex Utilities */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Scroll-Triggered Reveal Animations (Progressive & Fail-Safe)
+   ========================================================================== */
+html.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--dur-reveal) var(--ease-out),
+              transform var(--dur-reveal) var(--ease-out);
+  will-change: opacity, transform;
+}
+
+html.js-ready [data-reveal="left"] {
+  transform: translateX(-20px);
+}
+
+html.js-ready [data-reveal="right"] {
+  transform: translateX(20px);
+}
+
+html.js-ready [data-reveal="scale"] {
+  transform: scale(0.97);
+}
+
+html.js-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  html.js-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

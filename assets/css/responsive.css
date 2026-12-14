@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Badshah Enterprises - Responsive Breakpoints (responsive.css)
+   Mobile (320-767px) -> Tablet (768-1023px) -> Desktop (1024px+)
+   ========================================================================== */
+
+@media (min-width: 480px) {
+  :root {
+    --gutter: 22px;
+  }
+  .district-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .footer-districts__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 28px;
+    --section-py: 68px;
+    --header-height: 74px;
+  }
+
+  body {
+    padding-bottom: 0;
+  }
+
+  .mobile-sticky-bar {
+    display: none;
+  }
+
+  .floating-whatsapp {
+    display: inline-flex;
+  }
+
+  .brand-logo img {
+    width: 195px;
+  }
+
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .trust-strip__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .testimonial-slide {
+    flex: 0 0 50%;
+  }
+
+  .map-frame {
+    height: 360px;
+  }
+
+  .district-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-districts__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 36px;
+    --section-py: 88px;
+    --header-height: 80px;
+  }
+
+  .brand-logo img {
+    width: 220px;
+  }
+
+  .menu-toggle,
+  .mobile-drawer {
+    display: none;
+  }
+
+  .desktop-nav {
+    display: flex;
+  }
+
+  .header-actions {
+    display: flex;
+  }
+
+  .hero {
+    padding-block: 56px 64px;
+  }
+
+  .hero__grid {
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 44px;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .trust-strip__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .testimonial-slide {
+    flex: 0 0 33.3333%;
+  }
+
+  .map-frame {
+    height: 410px;
+  }
+
+  .district-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  }
+
+  .footer-districts__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --gutter: 44px;
+    --section-py: 96px;
+  }
+}

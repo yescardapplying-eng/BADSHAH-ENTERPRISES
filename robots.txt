@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_dev/
+Disallow: /_docs/
+# Sitemap: https://YOUR-CONFIRMED-DOMAIN/sitemap.xml (set siteUrl in _dev/site.config.json and rebuild)

@@ -1,0 +1,27 @@
+{
+  "siteUrl": "",
+  "business": {
+    "officialName": "BADSHAH ENTERPRISES",
+    "displayName": "Badshah Enterprises",
+    "industry": "uPVC Doors & Windows Manufacturing",
+    "factoryAddress": "Jonka, Tinpahar, Sahibganj, Jharkhand – 816116, India",
+    "factoryShort": "Jonka, Tinpahar, Sahibganj, Jharkhand – 816116",
+    "shopAddress": "Udhwa, Sahibganj, Jharkhand, India",
+    "shopShort": "Udhwa, Sahibganj, Jharkhand",
+    "primaryPhoneDisplay": "+91 72198 39831",
+    "primaryPhoneHref": "tel:+917219839831",
+    "secondaryPhoneDisplay": "+91 82525 15567",
+    "secondaryPhoneHref": "tel:+918252515567",
+    "whatsappNumber": "917219839831",
+    "gstin": "20IFNPS98861ZK",
+    "instagramUrl": "https://www.instagram.com/badsha_grill_store/",
+    "instagramHandle": "@badsha_grill_store",
+    "reels": [
+      "https://www.instagram.com/reel/DfQvPVBhCcm/",
+      "https://www.instagram.com/reel/Dgoq0EnChxn/"
+    ],
+    "developerName": "Noor Web",
+    "developerUrl": "https://noorweb.in/"
+  },
+  "lastModified": "2026-12-14"
+}
