@@ -6,6 +6,7 @@ import { DISTRICTS, renderDistrictPage } from './data/districts.mjs';
 import { buildHomePage } from './data/pages-home.mjs';
 import { buildProductPages } from './data/pages-products.mjs';
 import { buildBusinessAndUtilityPages } from './data/pages-business.mjs';
+import { buildNoorWebPage } from './data/page-noor-web.mjs';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 
@@ -27,7 +28,10 @@ function buildAll() {
   // 3. Business, Hub, Contact, Blog Listing, Policy (5), Sitemap, 404 (13)
   allPages.push(...buildBusinessAndUtilityPages(BLOGS, DISTRICTS));
 
-  // 4. Individual Blog Articles (6)
+  // 3b. Dedicated Noor Web Partner Page
+  allPages.push(buildNoorWebPage());
+
+  // 4. Individual Blog Articles (7)
   for (const blog of BLOGS) {
     allPages.push(renderBlogPostPage(blog, BLOGS, DISTRICTS));
   }

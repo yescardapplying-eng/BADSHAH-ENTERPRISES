@@ -13,6 +13,7 @@ export function buildProductPages() {
     description: 'Explore the uPVC doors and windows catalogue from Badshah Enterprises. Discover available designs and contact our team for product quotations.',
     activeNav: 'products',
     pageType: 'product_catalogue',
+    ogImage: 'assets/images/products/products-upvc-catalogue-hero.webp',
     breadcrumbs: [{ label: 'Home', href: '' }, { label: 'Products' }],
     schemas: [breadcrumbSchema([{ label: 'Home', href: '' }, { label: 'Products' }])],
     bodyHtml: `
@@ -137,6 +138,7 @@ ${renderCtaBanner({})}`
     description: 'Discover uPVC window designs from Badshah Enterprises in Sahibganj. Explore available opening styles and enquire about suitable window options.',
     activeNav: 'products',
     pageType: 'product_category',
+    ogImage: 'assets/images/products/category-upvc-windows-hero.webp',
     breadcrumbs: [{ label: 'Home', href: '' }, { label: 'Products', href: 'products/' }, { label: 'uPVC Windows' }],
     schemas: [breadcrumbSchema([{ label: 'Home', href: '' }, { label: 'Products', href: 'products/' }, { label: 'uPVC Windows' }])],
     bodyHtml: `
@@ -200,6 +202,7 @@ ${renderCtaBanner({ waMessage: winWa, product: 'uPVC Windows' })}`
     description: 'Explore uPVC door solutions from Badshah Enterprises, Sahibganj. Discuss available designs, measurements and product requirements with our team.',
     activeNav: 'products',
     pageType: 'product_category',
+    ogImage: 'assets/images/products/category-upvc-doors-hero.webp',
     breadcrumbs: [{ label: 'Home', href: '' }, { label: 'Products', href: 'products/' }, { label: 'uPVC Doors' }],
     schemas: [breadcrumbSchema([{ label: 'Home', href: '' }, { label: 'Products', href: 'products/' }, { label: 'uPVC Doors' }])],
     bodyHtml: `
@@ -262,6 +265,7 @@ ${renderCtaBanner({ waMessage: doorWa, product: 'uPVC Doors' })}`
     description: 'Explore uPVC sliding windows from Badshah Enterprises. Learn about practical sliding designs and discuss sizes, configurations and quotations.',
     activeNav: 'products',
     pageType: 'product_detail',
+    ogImage: 'assets/images/products/product-upvc-sliding-windows-hero.webp',
     breadcrumbs: [
       { label: 'Home', href: '' },
       { label: 'Products', href: 'products/' },
@@ -302,10 +306,10 @@ ${renderCtaBanner({ waMessage: doorWa, product: 'uPVC Doors' })}`
         </div>
         <p data-gallery-caption style="font-size:0.84rem;color:var(--color-text-muted);margin:8px 0;">Main Product View (product-upvc-sliding-windows-hero.webp)</p>
         <div class="gallery-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));">
-          <button type="button" class="gallery-thumb" data-gallery-thumb aria-pressed="true" data-asset-id="SW-HERO" data-file="assets/images/products/product-upvc-sliding-windows-hero.webp" data-title="Main Product View (product-upvc-sliding-windows-hero.webp)"><span style="display:block;padding:8px;font-size:0.75rem;font-weight:700;">Main View</span></button>
-          <button type="button" class="gallery-thumb" data-gallery-thumb aria-pressed="false" data-asset-id="SW-INT" data-file="assets/images/products/product-upvc-sliding-windows-interior.webp" data-title="Interior Room View (product-upvc-sliding-windows-interior.webp)"><span style="display:block;padding:8px;font-size:0.75rem;font-weight:700;">Interior</span></button>
-          <button type="button" class="gallery-thumb" data-gallery-thumb aria-pressed="false" data-asset-id="SW-FRAME" data-file="assets/images/products/product-upvc-sliding-windows-frame-detail.webp" data-title="Frame Detail (product-upvc-sliding-windows-frame-detail.webp)"><span style="display:block;padding:8px;font-size:0.75rem;font-weight:700;">Frame Detail</span></button>
-          <button type="button" class="gallery-thumb" data-gallery-thumb aria-pressed="false" data-asset-id="SW-TRACK" data-file="assets/images/products/product-upvc-sliding-windows-track-detail.webp" data-title="Track Detail (product-upvc-sliding-windows-track-detail.webp)"><span style="display:block;padding:8px;font-size:0.75rem;font-weight:700;">Track Detail</span></button>
+          <button type="button" class="gallery-thumb" data-gallery-thumb aria-pressed="true" data-src="../../assets/images/products/product-upvc-sliding-windows-hero.webp" data-alt="Four-panel white uPVC sliding window on modern exterior wall" data-title="Main Product View (product-upvc-sliding-windows-hero.webp)"><span style="display:block;padding:8px;font-size:0.75rem;font-weight:700;">Main View</span></button>
+          <button type="button" class="gallery-thumb" data-gallery-thumb aria-pressed="false" data-src="../../assets/images/products/product-upvc-sliding-windows-interior.webp" data-alt="Living room interior with white two-panel uPVC sliding window" data-title="Interior Room View (product-upvc-sliding-windows-interior.webp)"><span style="display:block;padding:8px;font-size:0.75rem;font-weight:700;">Interior</span></button>
+          <button type="button" class="gallery-thumb" data-gallery-thumb aria-pressed="false" data-src="../../assets/images/products/product-upvc-sliding-windows-frame-detail.webp" data-alt="Multi-chamber uPVC window corner frame cross-section with triple glazing and steel reinforcement" data-title="Frame Detail (product-upvc-sliding-windows-frame-detail.webp)"><span style="display:block;padding:8px;font-size:0.75rem;font-weight:700;">Frame Detail</span></button>
+          <button type="button" class="gallery-thumb" data-gallery-thumb aria-pressed="false" data-src="../../assets/images/products/product-upvc-sliding-windows-track-detail.webp" data-alt="Diagram showing bottom sliding track, brush seal, precision rollers and multi-chamber profile" data-title="Track Detail (product-upvc-sliding-windows-track-detail.webp)"><span style="display:block;padding:8px;font-size:0.75rem;font-weight:700;">Track Detail</span></button>
         </div>
       </div>
     </div>
@@ -315,9 +319,9 @@ ${renderCtaBanner({ waMessage: doorWa, product: 'uPVC Doors' })}`
 <section class="section">
   <div class="container">
     <div class="grid grid-3" style="margin-bottom:2rem;">
-      ${renderAssetSlot({ id: 'SW-INT', folder: 'products', filename: 'product-upvc-sliding-windows-interior.webp', ratio: '4/3', width: 1200, height: 900, alt: 'uPVC sliding window interior view', prefix: '../../' })}
-      ${renderAssetSlot({ id: 'SW-FRAME', folder: 'products', filename: 'product-upvc-sliding-windows-frame-detail.webp', ratio: '4/3', width: 1200, height: 900, alt: 'uPVC sliding window frame corner detail', prefix: '../../' })}
-      ${renderAssetSlot({ id: 'SW-TRACK', folder: 'products', filename: 'product-upvc-sliding-windows-track-detail.webp', ratio: '4/3', width: 1200, height: 900, alt: 'uPVC sliding window bottom track detail', prefix: '../../' })}
+      <div data-reveal>${renderAssetSlot({ id: 'SW-INT', folder: 'products', filename: 'product-upvc-sliding-windows-interior.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Living room interior with white two-panel uPVC sliding window', prefix: '../../' })}</div>
+      <div data-reveal data-reveal-delay="80">${renderAssetSlot({ id: 'SW-FRAME', folder: 'products', filename: 'product-upvc-sliding-windows-frame-detail.webp', ratio: '16/9', width: 1024, height: 576, alt: 'Multi-chamber uPVC window corner frame cross-section with glazing and steel reinforcement', prefix: '../../', contain: true })}</div>
+      <div data-reveal data-reveal-delay="160">${renderAssetSlot({ id: 'SW-TRACK', folder: 'products', filename: 'product-upvc-sliding-windows-track-detail.webp', ratio: '4/3', width: 1024, height: 768, alt: 'uPVC sliding window bottom track, brush seal and dual rollers detail', prefix: '../../', contain: true })}</div>
     </div>
 
     <div class="grid grid-2">
@@ -373,6 +377,7 @@ ${renderCtaBanner({ heading: 'Request a Sliding Window Quotation', waMessage: sw
     description: 'Explore modern uPVC sliding doors from Badshah Enterprises. Discuss available designs for balconies, living spaces and other suitable openings.',
     activeNav: 'products',
     pageType: 'product_detail',
+    ogImage: 'assets/images/products/product-upvc-sliding-doors-hero.webp',
     breadcrumbs: [
       { label: 'Home', href: '' },
       { label: 'Products', href: 'products/' },
@@ -413,10 +418,10 @@ ${renderCtaBanner({ heading: 'Request a Sliding Window Quotation', waMessage: sw
         </div>
         <p data-gallery-caption style="font-size:0.84rem;color:var(--color-text-muted);margin:8px 0;">Main Product View (product-upvc-sliding-doors-hero.webp)</p>
         <div class="gallery-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));">
-          <button type="button" class="gallery-thumb" data-gallery-thumb aria-pressed="true" data-asset-id="SD-HERO" data-file="assets/images/products/product-upvc-sliding-doors-hero.webp" data-title="Main Product View (product-upvc-sliding-doors-hero.webp)"><span style="display:block;padding:8px;font-size:0.75rem;font-weight:700;">Main View</span></button>
-          <button type="button" class="gallery-thumb" data-gallery-thumb aria-pressed="false" data-asset-id="SD-BAL" data-file="assets/images/products/product-upvc-sliding-doors-balcony.webp" data-title="Balcony View (product-upvc-sliding-doors-balcony.webp)"><span style="display:block;padding:8px;font-size:0.75rem;font-weight:700;">Balcony</span></button>
-          <button type="button" class="gallery-thumb" data-gallery-thumb aria-pressed="false" data-asset-id="SD-INT" data-file="assets/images/products/product-upvc-sliding-doors-interior.webp" data-title="Interior View (product-upvc-sliding-doors-interior.webp)"><span style="display:block;padding:8px;font-size:0.75rem;font-weight:700;">Interior</span></button>
-          <button type="button" class="gallery-thumb" data-gallery-thumb aria-pressed="false" data-asset-id="SD-HW" data-file="assets/images/products/product-upvc-sliding-doors-hardware-detail.webp" data-title="Hardware Detail (product-upvc-sliding-doors-hardware-detail.webp)"><span style="display:block;padding:8px;font-size:0.75rem;font-weight:700;">Hardware</span></button>
+          <button type="button" class="gallery-thumb" data-gallery-thumb aria-pressed="true" data-src="../../assets/images/products/product-upvc-sliding-doors-hero.webp" data-alt="Four-panel white uPVC sliding glass doors opening onto garden patio" data-title="Main Product View (product-upvc-sliding-doors-hero.webp)"><span style="display:block;padding:8px;font-size:0.75rem;font-weight:700;">Main View</span></button>
+          <button type="button" class="gallery-thumb" data-gallery-thumb aria-pressed="false" data-src="../../assets/images/products/product-upvc-sliding-doors-balcony.webp" data-alt="White uPVC sliding doors beside a residential balcony sitting area" data-title="Balcony View (product-upvc-sliding-doors-balcony.webp)"><span style="display:block;padding:8px;font-size:0.75rem;font-weight:700;">Balcony</span></button>
+          <button type="button" class="gallery-thumb" data-gallery-thumb aria-pressed="false" data-src="../../assets/images/products/product-upvc-sliding-doors-interior.webp" data-alt="Interior living and dining space connected via three-panel uPVC sliding door" data-title="Interior View (product-upvc-sliding-doors-interior.webp)"><span style="display:block;padding:8px;font-size:0.75rem;font-weight:700;">Interior</span></button>
+          <button type="button" class="gallery-thumb" data-gallery-thumb aria-pressed="false" data-src="../../assets/images/products/product-upvc-sliding-doors-hardware-detail.webp" data-alt="Close-up of white uPVC sliding door handle, lock cylinder, latch and bottom dual roller on track" data-title="Hardware Detail (product-upvc-sliding-doors-hardware-detail.webp)"><span style="display:block;padding:8px;font-size:0.75rem;font-weight:700;">Hardware</span></button>
         </div>
       </div>
     </div>
@@ -426,9 +431,9 @@ ${renderCtaBanner({ heading: 'Request a Sliding Window Quotation', waMessage: sw
 <section class="section">
   <div class="container">
     <div class="grid grid-3" style="margin-bottom:2rem;">
-      ${renderAssetSlot({ id: 'SD-BAL', folder: 'products', filename: 'product-upvc-sliding-doors-balcony.webp', ratio: '4/3', width: 1200, height: 900, alt: 'uPVC sliding door beside balcony', prefix: '../../' })}
-      ${renderAssetSlot({ id: 'SD-INT', folder: 'products', filename: 'product-upvc-sliding-doors-interior.webp', ratio: '4/3', width: 1200, height: 900, alt: 'uPVC sliding door interior living room view', prefix: '../../' })}
-      ${renderAssetSlot({ id: 'SD-HW', folder: 'products', filename: 'product-upvc-sliding-doors-hardware-detail.webp', ratio: '4/3', width: 1200, height: 900, alt: 'uPVC sliding door handle and lock hardware detail', prefix: '../../' })}
+      <div data-reveal>${renderAssetSlot({ id: 'SD-BAL', folder: 'products', filename: 'product-upvc-sliding-doors-balcony.webp', ratio: '4/3', width: 1024, height: 768, alt: 'White uPVC sliding door beside balcony seating', prefix: '../../' })}</div>
+      <div data-reveal data-reveal-delay="80">${renderAssetSlot({ id: 'SD-INT', folder: 'products', filename: 'product-upvc-sliding-doors-interior.webp', ratio: '4/3', width: 1024, height: 768, alt: 'uPVC sliding door interior living room view', prefix: '../../' })}</div>
+      <div data-reveal data-reveal-delay="160">${renderAssetSlot({ id: 'SD-HW', folder: 'products', filename: 'product-upvc-sliding-doors-hardware-detail.webp', ratio: '4/3', width: 1024, height: 768, alt: 'uPVC sliding door handle, lock cylinder and dual bottom roller detail', prefix: '../../', contain: true })}</div>
     </div>
 
     <div class="grid grid-2">

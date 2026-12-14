@@ -10,6 +10,7 @@ export function buildBusinessAndUtilityPages(blogs, districts) {
     description: 'Learn about Badshah Enterprises, its uPVC doors and windows manufacturing business in Jonka, Tinpahar, Sahibganj, and its shop in Udhwa.',
     activeNav: 'about',
     pageType: 'about',
+    ogImage: 'assets/images/about/about-badshah-enterprises-hero.webp',
     breadcrumbs: [{ label: 'Home', href: '' }, { label: 'About Us' }],
     schemas: [breadcrumbSchema([{ label: 'Home', href: '' }, { label: 'About Us' }])],
     bodyHtml: `
@@ -43,7 +44,7 @@ export function buildBusinessAndUtilityPages(blogs, districts) {
         <p>Speaking directly with the business behind your frames makes it easier to review practical opening options, discuss glass choices, clarify hardware details and confirm delivery coordination without confusion.</p>
       </div>
       <div data-reveal data-reveal-delay="80">
-        ${renderAssetSlot({ id: 'ABOUT-TEAM', folder: 'about', filename: 'about-badshah-enterprises-team.webp', ratio: '4/3', width: 1200, height: 900, alt: 'Badshah Enterprises team in Sahibganj', prefix: '../' })}
+        ${renderAssetSlot({ id: 'ABOUT-TEAM', folder: 'about', filename: 'about-badshah-enterprises-team.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative Badshah Enterprises staff team in navy uniforms at consultation desk', prefix: '../', objectPosition: 'center top', caption: 'Illustrative team presentation.' })}
       </div>
     </div>
   </div>
@@ -107,6 +108,7 @@ ${renderCtaBanner({})}`
     description: 'Discover the manufacturing business of Badshah Enterprises in Jonka, Tinpahar, Sahibganj. Explore its uPVC door and window manufacturing approach.',
     activeNav: 'manufacturing',
     pageType: 'manufacturing',
+    ogImage: 'assets/images/manufacturing/manufacturing-factory-hero.webp',
     breadcrumbs: [{ label: 'Home', href: '' }, { label: 'Manufacturing' }],
     schemas: [breadcrumbSchema([{ label: 'Home', href: '' }, { label: 'Manufacturing' }])],
     bodyHtml: `
@@ -134,15 +136,15 @@ ${renderCtaBanner({})}`
     <div class="section-header" data-reveal>
       <span class="eyebrow">Workshop Overview</span>
       <h2>Genuine Manufacturing Presence in Sahibganj</h2>
-      <p class="lead">Workshop photography placeholders ready for authentic factory, machinery and finished frame photos supplied by the business.</p>
+      <p class="lead">Representative workshop and fabrication process illustrations below explain the typical stages behind custom uPVC frames.</p>
     </div>
     <div class="grid grid-3">
-      ${renderAssetSlot({ id: 'MFG-EXT', folder: 'manufacturing', filename: 'manufacturing-factory-exterior.webp', ratio: '4/3', width: 1200, height: 900, alt: 'Manufacturing factory exterior in Jonka, Tinpahar', prefix: '../' })}
-      ${renderAssetSlot({ id: 'MFG-INT', folder: 'manufacturing', filename: 'manufacturing-factory-interior.webp', ratio: '4/3', width: 1200, height: 900, alt: 'Manufacturing workshop interior', prefix: '../' })}
-      ${renderAssetSlot({ id: 'MFG-MCH', folder: 'manufacturing', filename: 'manufacturing-upvc-machinery.webp', ratio: '4/3', width: 1200, height: 900, alt: 'uPVC fabrication machinery', prefix: '../' })}
-      ${renderAssetSlot({ id: 'MFG-CUT', folder: 'manufacturing', filename: 'manufacturing-profile-cutting.webp', ratio: '4/3', width: 1200, height: 900, alt: 'uPVC profile cutting stage', prefix: '../' })}
-      ${renderAssetSlot({ id: 'MFG-ASM', folder: 'manufacturing', filename: 'manufacturing-frame-assembly.webp', ratio: '4/3', width: 1200, height: 900, alt: 'uPVC window and door frame assembly', prefix: '../' })}
-      ${renderAssetSlot({ id: 'MFG-FIN', folder: 'manufacturing', filename: 'manufacturing-finished-products.webp', ratio: '4/3', width: 1200, height: 900, alt: 'Finished uPVC doors and windows ready for dispatch', prefix: '../' })}
+      <div data-reveal>${renderAssetSlot({ id: 'MFG-EXT', folder: 'manufacturing', filename: 'manufacturing-factory-exterior.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative uPVC factory bay exterior with stacked frames', prefix: '../', caption: 'Illustrative factory exterior.' })}</div>
+      <div data-reveal data-reveal-delay="70">${renderAssetSlot({ id: 'MFG-INT', folder: 'manufacturing', filename: 'manufacturing-factory-interior.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative uPVC manufacturing floor with machines and window carts', prefix: '../', caption: 'Illustrative workshop interior.' })}</div>
+      <div data-reveal data-reveal-delay="140">${renderAssetSlot({ id: 'MFG-MCH', folder: 'manufacturing', filename: 'manufacturing-upvc-machinery.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative dual-head corner welding machine with white uPVC frame', prefix: '../', caption: 'Illustrative frame welding machinery.' })}</div>
+      <div data-reveal>${renderAssetSlot({ id: 'MFG-CUT', folder: 'manufacturing', filename: 'manufacturing-profile-cutting.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative industrial saw cutting white uPVC window profile', prefix: '../', caption: 'Illustrative profile cutting station.' })}</div>
+      <div data-reveal data-reveal-delay="70">${renderAssetSlot({ id: 'MFG-ASM', folder: 'manufacturing', filename: 'manufacturing-frame-assembly.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative technician fastening uPVC window frame corner', prefix: '../', caption: 'Illustrative corner fastening.' })}</div>
+      <div data-reveal data-reveal-delay="140">${renderAssetSlot({ id: 'MFG-FIN', folder: 'manufacturing', filename: 'manufacturing-finished-products.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative finished white uPVC windows and doors stacked on transport carts', prefix: '../', caption: 'Illustrative finished frames ready for dispatch.' })}</div>
     </div>
     <div class="feature-card" style="margin-top:28px;" data-reveal>
       <h2>Advantages of Direct Manufacturer Communication</h2>
@@ -175,6 +177,7 @@ ${renderCtaBanner({})}`
     description: 'Explore genuine uPVC door and window projects completed by Badshah Enterprises and discover suitable solutions for different spaces.',
     activeNav: 'projects',
     pageType: 'projects',
+    ogImage: 'assets/images/projects/projects-upvc-doors-windows-hero.webp',
     breadcrumbs: [{ label: 'Home', href: '' }, { label: 'Projects' }],
     schemas: [breadcrumbSchema([{ label: 'Home', href: '' }, { label: 'Projects' }])],
     bodyHtml: `
@@ -199,12 +202,12 @@ ${renderCtaBanner({})}`
 
 <section class="section">
   <div class="container">
-    <div class="notice"><strong>Verification Note:</strong> Badshah Enterprises does not publish fabricated project claims or stock photos labeled as completed local installations. The slots below are prepared for verified site photos from the client.</div>
+    <div class="notice"><strong>Illustrative Design Inspiration:</strong> The visuals below illustrate uPVC window, balcony door and installation concepts for planning purposes—not verified photographs of completed client installations. Contact our team on WhatsApp for genuine work updates.</div>
     <div class="grid grid-2">
-      ${renderAssetSlot({ id: 'PROJ-01', folder: 'projects', filename: 'project-upvc-windows-01.webp', ratio: '4/3', width: 1200, height: 900, alt: 'Verified uPVC windows installation 01', prefix: '../' })}
-      ${renderAssetSlot({ id: 'PROJ-02', folder: 'projects', filename: 'project-upvc-windows-02.webp', ratio: '4/3', width: 1200, height: 900, alt: 'Verified uPVC windows installation 02', prefix: '../' })}
-      ${renderAssetSlot({ id: 'PROJ-03', folder: 'projects', filename: 'project-upvc-sliding-door-01.webp', ratio: '4/3', width: 1200, height: 900, alt: 'Verified uPVC sliding door installation', prefix: '../' })}
-      ${renderAssetSlot({ id: 'PROJ-04', folder: 'projects', filename: 'project-upvc-installation-01.webp', ratio: '4/3', width: 1200, height: 900, alt: 'Verified uPVC site installation', prefix: '../' })}
+      <div data-reveal>${renderAssetSlot({ id: 'PROJ-01', folder: 'projects', filename: 'project-upvc-windows-01.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative architectural uPVC window wall with transom glazing', prefix: '../', caption: 'Illustrative transom window concept.' })}</div>
+      <div data-reveal data-reveal-delay="80">${renderAssetSlot({ id: 'PROJ-02', folder: 'projects', filename: 'project-upvc-windows-02.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative installation team fitting white uPVC sliding window', prefix: '../', caption: 'Illustrative window fitting concept.' })}</div>
+      <div data-reveal>${renderAssetSlot({ id: 'PROJ-03', folder: 'projects', filename: 'project-upvc-sliding-door-01.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative three-panel white uPVC balcony sliding door', prefix: '../', caption: 'Illustrative balcony door concept.' })}</div>
+      <div data-reveal data-reveal-delay="80">${renderAssetSlot({ id: 'PROJ-04', folder: 'projects', filename: 'project-upvc-installation-01.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative technician checking sliding door alignment', prefix: '../', caption: 'Illustrative sliding door alignment.' })}</div>
     </div>
   </div>
 </section>
@@ -229,6 +232,7 @@ ${renderCtaBanner({})}`
     description: 'Explore current offers on eligible uPVC doors and windows from Badshah Enterprises. Contact our team to confirm discounts and delivery conditions.',
     activeNav: 'offers',
     pageType: 'offers',
+    ogImage: 'assets/images/offers/offers-upvc-doors-windows-hero.webp',
     breadcrumbs: [{ label: 'Home', href: '' }, { label: 'Offers' }],
     schemas: [breadcrumbSchema([{ label: 'Home', href: '' }, { label: 'Offers' }])],
     bodyHtml: `
@@ -313,6 +317,7 @@ ${renderCtaBanner({ waMessage: waLink('Hello Badshah Enterprises, I would like t
     description: 'Explore district-wise uPVC door and window enquiries in Jharkhand. Contact Badshah Enterprises to confirm delivery and service availability.',
     activeNav: 'service-areas',
     pageType: 'service_areas_hub',
+    ogImage: 'assets/images/service-areas/service-areas-jharkhand-hero.webp',
     breadcrumbs: [{ label: 'Home', href: '' }, { label: 'Service Areas' }],
     schemas: [breadcrumbSchema([{ label: 'Home', href: '' }, { label: 'Service Areas' }])],
     bodyHtml: `
@@ -374,6 +379,7 @@ ${renderCtaBanner({})}`
     description: 'Contact Badshah Enterprises in Jonka, Tinpahar, Sahibganj for uPVC doors and windows. Call or WhatsApp our team to discuss your requirements.',
     activeNav: 'contact',
     pageType: 'contact',
+    ogImage: 'assets/images/about/contact-badshah-enterprises.webp',
     breadcrumbs: [{ label: 'Home', href: '' }, { label: 'Contact Us' }],
     schemas: [breadcrumbSchema([{ label: 'Home', href: '' }, { label: 'Contact Us' }])],
     bodyHtml: `
@@ -638,6 +644,7 @@ ${renderCtaBanner({})}`
           <li><a href="../offers/" style="color:var(--color-blue);">Offers</a></li>
           <li><a href="../service-areas/" style="color:var(--color-blue);">Service Areas Hub</a></li>
           <li><a href="../contact-us/" style="color:var(--color-blue);">Contact Us</a></li>
+          <li><a href="../noor-web/" style="color:var(--color-blue);">Noor Web (Design Partner)</a></li>
         </ul>
       </div>
       <div class="feature-card">
@@ -656,7 +663,7 @@ ${renderCtaBanner({})}`
         </ul>
       </div>
       <div class="feature-card">
-        <h2>Blog Guides (6)</h2>
+        <h2>Blog Guides (${blogs.length})</h2>
         <ul class="footer-links" style="color:var(--color-charcoal);">
           <li><a href="../blog/" style="color:var(--color-blue);">Blog Listing</a></li>
           ${blogs.map((b) => `<li><a href="../blog/${b.slug}/" style="color:var(--color-blue);">${escapeHtml(b.title)}</a></li>`).join('\n          ')}

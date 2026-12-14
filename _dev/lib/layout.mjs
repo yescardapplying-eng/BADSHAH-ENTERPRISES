@@ -38,21 +38,57 @@ export function relPrefix(routePath) {
   return '../'.repeat(depth);
 }
 
+function getWebpDimensions(filePath) {
+  try {
+    const buf = fs.readFileSync(filePath);
+    if (buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP') return null;
+    const chunk = buf.toString('ascii', 12, 16);
+    if (chunk === 'VP8 ') return { w: buf.readUInt16LE(26) & 0x3fff, h: buf.readUInt16LE(28) & 0x3fff };
+    if (chunk === 'VP8L') {
+      const bits = buf.readUInt32LE(21);
+      return { w: (bits & 0x3fff) + 1, h: ((bits >> 14) & 0x3fff) + 1 };
+    }
+    if (chunk === 'VP8X') {
+      return {
+        w: (buf[24] | (buf[25] << 8) | (buf[26] << 16)) + 1,
+        h: (buf[27] | (buf[28] << 8) | (buf[29] << 16)) + 1
+      };
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+export function renderHomeHeroPicture({ prefix = '', alt = 'Contemporary residence with white uPVC sliding doors and windows' }) {
+  const deskRel = 'assets/images/hero/home-hero-upvc-doors-windows-jharkhand.webp';
+  const mobRel = 'assets/images/hero/home-hero-upvc-mobile.webp';
+  const deskDims = getWebpDimensions(path.join(ROOT_DIR, deskRel)) || { w: 1024, h: 576 };
+  const mobDims = getWebpDimensions(path.join(ROOT_DIR, mobRel)) || { w: 819, h: 1024 };
+
+  return `<picture class="home-hero-picture">
+  <source media="(max-width: 767px)" srcset="${prefix}${mobRel}" width="${mobDims.w}" height="${mobDims.h}" type="image/webp">
+  <img src="${prefix}${deskRel}" alt="${escapeHtml(alt)}" width="${deskDims.w}" height="${deskDims.h}" loading="eager" fetchpriority="high" decoding="async">
+</picture>`;
+}
+
 /**
- * Renders an actual <img> if the supplied asset file exists on disk,
- * otherwise renders a clean, zero-404 architectural CSS asset slot.
+ * Renders an actual <img> with exact intrinsic dimensions when the file exists on disk,
+ * or a zero-404 architectural placeholder if absent.
  */
 export function renderAssetSlot({
   id,
   folder,
   filename,
   ratio = '16/9',
-  width = 1200,
-  height = 900,
+  width = 1024,
+  height = 576,
   alt,
   prefix = '',
   eager = false,
   contain = false,
+  caption = '',
+  objectPosition = '',
   extraAttrs = ''
 }) {
   const relFile = `assets/images/${folder}/${filename}`;
@@ -60,16 +96,24 @@ export function renderAssetSlot({
   const ratioClass = ratio.replace('/', 'x');
 
   if (fs.existsSync(diskPath)) {
-    const fetchPriority = eager ? ' fetchpriority="high" decoding="sync"' : ' loading="lazy" decoding="async"';
+    const actualDims = getWebpDimensions(diskPath);
+    const w = actualDims ? actualDims.w : width;
+    const h = actualDims ? actualDims.h : height;
+    const fetchAttr = eager ? ' loading="eager" fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"';
     const frameClass = contain ? 'media-frame media-frame--contain' : 'media-frame';
-    return `<div class="${frameClass}" style="aspect-ratio:${ratio};"${extraAttrs}><img src="${prefix}${relFile}" alt="${escapeHtml(alt)}" width="${width}" height="${height}"${fetchPriority}></div>`;
+    const posStyle = objectPosition ? ` style="object-position:${objectPosition};"` : '';
+    const imgHtml = `<div class="${frameClass}" style="aspect-ratio:${ratio};"${extraAttrs}><img src="${prefix}${relFile}" alt="${escapeHtml(alt)}" width="${w}" height="${h}"${fetchAttr}${posStyle}></div>`;
+    if (caption) {
+      return `<figure style="margin:0;">${imgHtml}<figcaption class="media-caption">${escapeHtml(caption)}</figcaption></figure>`;
+    }
+    return imgHtml;
   }
 
   return `<figure class="asset-slot asset-slot--${ratioClass}" data-asset-id="${escapeHtml(id)}" data-expected-src="${prefix}${relFile}" data-expected-alt="${escapeHtml(alt)}"${extraAttrs}>
   <figcaption class="asset-slot__label">
     <span class="asset-slot__id">${escapeHtml(id)}</span>
     <span class="asset-slot__file">${escapeHtml(relFile)}</span>
-    <span class="asset-slot__meta">Ratio ${escapeHtml(ratio.replace('/', ':'))} &bull; ${width} &times; ${height}px &bull; Client Photo Pending</span>
+    <span class="asset-slot__meta">Ratio ${escapeHtml(ratio.replace('/', ':'))} &bull; ${width} &times; ${height}px &bull; Asset Pending</span>
   </figcaption>
 </figure>`;
 }
@@ -140,7 +184,7 @@ export function renderFaqSection({ id = 'faq', heading = 'Frequently Asked Quest
     .map((faq, idx) => {
       const qId = `${id}-q-${idx + 1}`;
       const aId = `${id}-a-${idx + 1}`;
-      return `<div class="faq-item" data-reveal data-reveal-delay="${idx * 60}">
+      return `<div class="faq-item" data-reveal data-reveal-delay="${idx * 70}">
   <h3>
     <button type="button" class="faq-trigger" id="${qId}" aria-expanded="false" aria-controls="${aId}">
       <span>${escapeHtml(faq.q)}</span>
@@ -202,12 +246,14 @@ export function renderPage({
   districts = [],
   breadcrumbs = null,
   schemas = [],
+  ogImage = '',
   bodyHtml,
   noindex = false
 }) {
   const prefix = relPrefix(routePath);
   const homeHref = prefix || './';
   const defaultWa = waLink('Hello Badshah Enterprises, I am interested in your uPVC doors and windows. Please share the available product options and quotation details.');
+  const logoAlt = 'Badshah Enterprises – uPVC Doors and Windows';
 
   const canonicalTag = SITE_URL && !noindex
     ? `<link rel="canonical" href="${SITE_URL}/${routePath.replace(/^\/+|index\.html$/g, '')}">`
@@ -215,6 +261,8 @@ export function renderPage({
   const ogUrlTag = SITE_URL
     ? `<meta property="og:url" content="${SITE_URL}/${routePath.replace(/^\/+|index\.html$/g, '')}">`
     : '';
+  const resolvedOgImg = ogImage ? (SITE_URL ? `${SITE_URL}/${ogImage}` : `${prefix}${ogImage}`) : '';
+  const ogImageTag = resolvedOgImg ? `<meta property="og:image" content="${resolvedOgImg}">` : '';
   const robotsTag = noindex ? `<meta name="robots" content="noindex, follow">` : `<meta name="robots" content="index, follow">`;
 
   const districtMegaItems = districts
@@ -247,6 +295,7 @@ export function renderPage({
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   ${ogUrlTag}
+  ${ogImageTag}
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="512x512" href="${prefix}assets/images/branding/badshah-enterprises-site-icon.png">
   <link rel="apple-touch-icon" href="${prefix}assets/images/branding/badshah-enterprises-site-icon.png">
@@ -261,25 +310,11 @@ export function renderPage({
 <body data-page-type="${escapeHtml(pageType)}">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Announcement Bar -->
-  <div class="announcement-bar">
-    <div class="container announcement-bar__inner">
-      <div class="announcement-bar__text">
-        <span class="announcement-bar__badge">Direct Manufacturer</span>
-        <span>Special Offers &bull; Free Quotation &bull; Contact Our Team</span>
-      </div>
-      <div class="announcement-bar__links">
-        <a href="${prefix}offers/">View Offers</a>
-        <a href="${BIZ.primaryPhoneHref}">${BIZ.primaryPhoneDisplay}</a>
-      </div>
-    </div>
-  </div>
-
   <!-- Global Sticky Header -->
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand-logo" href="${homeHref}" aria-label="Badshah Enterprises Home">
-        <img src="${prefix}assets/images/branding/badshah-enterprises-logo.png" alt="Badshah Enterprises" width="1024" height="341">
+        <img src="${prefix}assets/images/branding/badshah-enterprises-logo.png" alt="${escapeHtml(logoAlt)}" width="1024" height="341">
       </a>
 
       <nav class="desktop-nav" aria-label="Main Navigation">
@@ -328,7 +363,7 @@ export function renderPage({
     <div class="mobile-drawer__panel">
       <div class="mobile-drawer__header">
         <a class="brand-logo" href="${homeHref}">
-          <img src="${prefix}assets/images/branding/badshah-enterprises-logo.png" alt="Badshah Enterprises" width="1024" height="341">
+          <img src="${prefix}assets/images/branding/badshah-enterprises-logo.png" alt="${escapeHtml(logoAlt)}" width="1024" height="341">
         </a>
         <button type="button" class="menu-toggle" data-menu-close aria-label="Close navigation menu">
           ${CLOSE_SVG}
@@ -363,7 +398,6 @@ export function renderPage({
             </ul>
           </li>
           <li class="mobile-nav-item"><a class="mobile-nav-link" href="${prefix}contact-us/">Contact Us</a></li>
-          <li class="mobile-nav-item"><a class="mobile-nav-link" href="${prefix}blog/">Blog Guides</a></li>
         </ul>
         <div class="mobile-drawer__ctas">
           <a class="btn btn--whatsapp" href="${defaultWa}" target="_blank" rel="noopener noreferrer">${WA_SVG} WhatsApp Us</a>
@@ -384,12 +418,11 @@ export function renderPage({
       <div class="footer-grid">
         <div>
           <a class="footer-logo-box" href="${homeHref}" aria-label="Badshah Enterprises Home">
-            <img src="${prefix}assets/images/branding/badshah-enterprises-logo.png" alt="Badshah Enterprises" width="1024" height="341">
+            <img src="${prefix}assets/images/branding/badshah-enterprises-logo.png" alt="${escapeHtml(logoAlt)}" width="1024" height="341">
           </a>
           <p style="font-size:0.9rem;">Badshah Enterprises is a uPVC doors and windows manufacturing business based in Sahibganj, Jharkhand. Contact our team to explore available products and discuss your requirements.</p>
           <div class="cluster" style="margin-top:12px;">
             <a class="btn btn--whatsapp btn--sm" href="${defaultWa}" target="_blank" rel="noopener noreferrer">${WA_SVG} WhatsApp Us</a>
-            <a class="btn btn--outline-light btn--sm" href="${BIZ.instagramUrl}" target="_blank" rel="noopener noreferrer">View Instagram</a>
           </div>
         </div>
 
@@ -403,6 +436,7 @@ export function renderPage({
             <li><a href="${prefix}projects/">Projects</a></li>
             <li><a href="${prefix}offers/">Offers</a></li>
             <li><a href="${prefix}contact-us/">Contact Us</a></li>
+            <li><a href="${prefix}noor-web/">Noor Web</a></li>
           </ul>
         </div>
 
@@ -413,7 +447,7 @@ export function renderPage({
             <li><a href="${prefix}products/upvc-doors/">uPVC Doors</a></li>
             <li><a href="${prefix}products/upvc-sliding-windows/">uPVC Sliding Windows</a></li>
             <li><a href="${prefix}products/upvc-sliding-doors/">uPVC Sliding Doors</a></li>
-            <li><a href="${prefix}blog/">Blog Guides</a></li>
+            <li><a href="${prefix}blog/">Blog</a></li>
             <li><a href="${prefix}privacy-policy/">Privacy Policy</a></li>
             <li><a href="${prefix}terms-and-conditions/">Terms &amp; Conditions</a></li>
             <li><a href="${prefix}refund-policy/">Refund Policy</a></li>
@@ -448,7 +482,7 @@ export function renderPage({
 
       <div class="footer-bottom">
         <div>&copy; <span data-current-year>2026</span> Badshah Enterprises. All Rights Reserved.</div>
-        <div class="footer-credit">Designed by <a href="${BIZ.developerUrl}" target="_blank" rel="noopener noreferrer">Noor Web</a></div>
+        <div class="footer-credit"><span class="developer-credit">Designed by <a href="${BIZ.developerUrl}" target="_blank" rel="nofollow noopener noreferrer" data-track-event="noorweb_outbound_click">Noor Web</a></span></div>
       </div>
     </div>
   </footer>

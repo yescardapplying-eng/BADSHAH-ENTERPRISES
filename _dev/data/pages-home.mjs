@@ -3,6 +3,7 @@ import {
   orgSchema,
   PHONE_SVG,
   renderAssetSlot,
+  renderHomeHeroPicture,
   renderCtaBanner,
   renderFaqSection,
   WA_SVG,
@@ -81,8 +82,7 @@ export function buildHomePage(blogs, districts) {
         </div>
       </div>
       <div>
-        ${renderAssetSlot({ id: 'HOME-HERO-01', folder: 'hero', filename: 'home-hero-upvc-doors-windows-jharkhand.webp', ratio: '16/9', width: 1920, height: 1080, alt: 'Modern architectural home in Jharkhand fitted with uPVC doors and windows manufactured by Badshah Enterprises', eager: true })}
-        <p style="font-size:0.78rem;color:var(--color-text-muted);margin-top:6px;">Optional mobile hero variant reserved: <code>assets/images/hero/home-hero-upvc-mobile.webp</code> (4:5, 1080&times;1350px).</p>
+        ${renderHomeHeroPicture({ prefix: '', alt: 'Modern two-storey residence featuring white uPVC sliding doors and windows' })}
       </div>
     </div>
   </div>
@@ -141,7 +141,7 @@ export function buildHomePage(blogs, districts) {
   <div class="container">
     <div class="grid grid-2" style="align-items:center;">
       <div data-reveal="left">
-        ${renderAssetSlot({ id: 'HOME-ABOUT-01', folder: 'about', filename: 'home-about-badshah-enterprises.webp', ratio: '4/3', width: 1200, height: 900, alt: 'Badshah Enterprises uPVC doors and windows manufacturing business in Sahibganj' })}
+        ${renderAssetSlot({ id: 'HOME-ABOUT-01', folder: 'about', filename: 'home-about-badshah-enterprises.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Contemporary residential building fitted with white uPVC windows and sliding doors', caption: 'Illustrative residential architectural application.' })}
       </div>
       <div data-reveal="right">
         <span class="eyebrow">About Our Business</span>
@@ -281,13 +281,13 @@ export function buildHomePage(blogs, districts) {
         </div>
       </div>
       <div data-reveal="right">
-        ${renderAssetSlot({ id: 'HOME-MFG-MAIN', folder: 'manufacturing', filename: 'home-manufacturing-factory-jonka.webp', ratio: '16/9', width: 1920, height: 1080, alt: 'Badshah Enterprises manufacturing facility in Jonka, Tinpahar, Sahibganj' })}
+        ${renderAssetSlot({ id: 'HOME-MFG-MAIN', folder: 'manufacturing', filename: 'home-manufacturing-factory-jonka.webp', ratio: '16/9', width: 1024, height: 576, alt: 'Illustrative uPVC manufacturing facility exterior with stacked window frames', caption: 'Illustrative uPVC manufacturing environment.' })}
       </div>
     </div>
     <div class="grid grid-3" style="margin-top:24px;">
-      ${renderAssetSlot({ id: 'HOME-MFG-01', folder: 'manufacturing', filename: 'manufacturing-upvc-profile-cutting.webp', ratio: '4/3', width: 1200, height: 900, alt: 'uPVC profile cutting workshop photograph' })}
-      ${renderAssetSlot({ id: 'HOME-MFG-02', folder: 'manufacturing', filename: 'manufacturing-upvc-frame-assembly.webp', ratio: '4/3', width: 1200, height: 900, alt: 'uPVC door and window frame assembly process' })}
-      ${renderAssetSlot({ id: 'HOME-MFG-03', folder: 'manufacturing', filename: 'manufacturing-upvc-quality-check.webp', ratio: '4/3', width: 1200, height: 900, alt: 'Finished uPVC frame inspection at Badshah Enterprises' })}
+      <div data-reveal>${renderAssetSlot({ id: 'HOME-MFG-01', folder: 'manufacturing', filename: 'manufacturing-upvc-profile-cutting.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Precision saw cutting white uPVC profile inside workshop', caption: 'Illustrative profile cutting process.' })}</div>
+      <div data-reveal data-reveal-delay="90">${renderAssetSlot({ id: 'HOME-MFG-02', folder: 'manufacturing', filename: 'manufacturing-upvc-frame-assembly.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Technician assembling uPVC window frame corner hardware', caption: 'Illustrative frame assembly process.' })}</div>
+      <div data-reveal data-reveal-delay="180">${renderAssetSlot({ id: 'HOME-MFG-03', folder: 'manufacturing', filename: 'manufacturing-upvc-quality-check.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Technician inspecting uPVC window frame alignment with caliper and checklist', caption: 'Illustrative frame inspection step.' })}</div>
     </div>
   </div>
 </section>
@@ -368,19 +368,19 @@ export function buildHomePage(blogs, districts) {
   </div>
 </section>
 
-<!-- Section 11: Projects Showcase (Pending Genuine Client Photographs) -->
-<section class="section" data-projects-section data-status="pending-approval">
+<!-- Section 11: Design Inspiration Showcase -->
+<section class="section">
   <div class="container">
     <div class="section-header" data-reveal>
-      <span class="eyebrow">Portfolio Preview</span>
-      <h2>Explore Our Completed Projects</h2>
-      <p class="lead">Reserved for authentic, owner-approved completed installation photographs. No artificial or unverified project images are published.</p>
+      <span class="eyebrow">Design Inspiration</span>
+      <h2>Illustrative uPVC Product Applications</h2>
+      <p class="lead">Representative window, balcony sliding door and installation concepts to help plan your residential or commercial openings.</p>
     </div>
     <div class="grid grid-4">
-      ${renderAssetSlot({ id: 'PROJ-01', folder: 'projects', filename: 'project-upvc-windows-01.webp', ratio: '4/3', width: 1200, height: 900, alt: 'Completed uPVC windows project photograph 01' })}
-      ${renderAssetSlot({ id: 'PROJ-02', folder: 'projects', filename: 'project-upvc-windows-02.webp', ratio: '4/3', width: 1200, height: 900, alt: 'Completed uPVC windows project photograph 02' })}
-      ${renderAssetSlot({ id: 'PROJ-03', folder: 'projects', filename: 'project-upvc-sliding-door-01.webp', ratio: '4/3', width: 1200, height: 900, alt: 'Completed uPVC sliding door project photograph' })}
-      ${renderAssetSlot({ id: 'PROJ-04', folder: 'projects', filename: 'project-upvc-installation-01.webp', ratio: '4/3', width: 1200, height: 900, alt: 'Completed uPVC installation photograph' })}
+      <div data-reveal>${renderAssetSlot({ id: 'PROJ-01', folder: 'projects', filename: 'project-upvc-windows-01.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative wide uPVC window assembly with upper transom glazing', caption: 'Illustrative transom window layout.' })}</div>
+      <div data-reveal data-reveal-delay="80">${renderAssetSlot({ id: 'PROJ-02', folder: 'projects', filename: 'project-upvc-windows-02.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative technician team fitting a white uPVC sliding window', caption: 'Illustrative window fitting concept.' })}</div>
+      <div data-reveal data-reveal-delay="160">${renderAssetSlot({ id: 'PROJ-03', folder: 'projects', filename: 'project-upvc-sliding-door-01.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative three-panel white uPVC balcony sliding door', caption: 'Illustrative balcony sliding door.' })}</div>
+      <div data-reveal data-reveal-delay="240">${renderAssetSlot({ id: 'PROJ-04', folder: 'projects', filename: 'project-upvc-installation-01.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative technician checking sliding door alignment on site', caption: 'Illustrative door alignment check.' })}</div>
     </div>
     <div class="cluster" style="margin-top:20px;">
       <a class="btn btn--outline" href="projects/">View Projects</a>
@@ -404,45 +404,8 @@ export function buildHomePage(blogs, districts) {
   </div>
 </section>
 
-<!-- Section 13: Instagram & Video Showcase -->
+<!-- Section 13: Service Areas -->
 <section class="section">
-  <div class="container">
-    <div class="section-header" data-reveal>
-      <span class="eyebrow">Instagram &amp; Reels</span>
-      <h2>See Our Products and Manufacturing</h2>
-      <p class="lead">Follow <a href="${BIZ.instagramUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(BIZ.instagramHandle)}</a> or watch our supplied Instagram Reels directly.</p>
-    </div>
-    <div class="grid grid-3">
-      <article class="card" data-reveal>
-        ${renderAssetSlot({ id: 'VID-01', folder: 'videos', filename: 'instagram-upvc-video-01.webp', ratio: '9/16', width: 720, height: 1280, alt: 'Badshah Enterprises Instagram Reel 01 preview' })}
-        <div class="card__body">
-          <h3 class="card__title">Instagram Reel 01</h3>
-          <p class="card__text">Watch our supplied reel directly on Instagram without slowing down initial page load.</p>
-          <a class="btn btn--outline btn--sm" href="${BIZ.reels[0]}" target="_blank" rel="noopener noreferrer">View Instagram</a>
-        </div>
-      </article>
-      <article class="card" data-reveal data-reveal-delay="80">
-        ${renderAssetSlot({ id: 'VID-02', folder: 'videos', filename: 'instagram-upvc-video-02.webp', ratio: '9/16', width: 720, height: 1280, alt: 'Badshah Enterprises Instagram Reel 02 preview' })}
-        <div class="card__body">
-          <h3 class="card__title">Instagram Reel 02</h3>
-          <p class="card__text">View our second supplied Instagram Reel directly on the official profile.</p>
-          <a class="btn btn--outline btn--sm" href="${BIZ.reels[1]}" target="_blank" rel="noopener noreferrer">View Instagram</a>
-        </div>
-      </article>
-      <article class="card" data-reveal data-reveal-delay="160">
-        ${renderAssetSlot({ id: 'VID-03', folder: 'videos', filename: 'instagram-manufacturing-video-01.webp', ratio: '9/16', width: 720, height: 1280, alt: 'Badshah Enterprises manufacturing profile video thumbnail' })}
-        <div class="card__body">
-          <h3 class="card__title">Official Profile</h3>
-          <p class="card__text">Explore regular product updates and reels on ${escapeHtml(BIZ.instagramHandle)}.</p>
-          <a class="btn btn--primary btn--sm" href="${BIZ.instagramUrl}" target="_blank" rel="noopener noreferrer">View Instagram</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- Section 14: Service Areas -->
-<section class="section section--grey">
   <div class="container">
     <div class="section-header" data-reveal>
       <span class="eyebrow">Jharkhand Coverage</span>
@@ -450,7 +413,7 @@ export function buildHomePage(blogs, districts) {
       <p class="lead">Badshah Enterprises is based in Sahibganj, Jharkhand. Select your district to explore relevant uPVC window and door guidance and contact our team to confirm delivery availability.</p>
     </div>
     <div class="district-grid">
-      ${districts.map((d) => `<a class="district-pill" href="service-areas/${d.slug}/"><span>${escapeHtml(d.name)}</span><span class="district-pill__hi">${escapeHtml(d.hindi)}</span></a>`).join('\n      ')}
+      ${districts.map((d) => `<a class="district-pill" href="service-areas/${d.slug}/" data-reveal><span>${escapeHtml(d.name)}</span><span class="district-pill__hi">${escapeHtml(d.hindi)}</span></a>`).join('\n      ')}
     </div>
     <div class="cluster" style="margin-top:22px;">
       <a class="btn btn--navy" href="service-areas/">Service Areas</a>
@@ -458,8 +421,8 @@ export function buildHomePage(blogs, districts) {
   </div>
 </section>
 
-<!-- Section 15: Blog Previews (3 Featured Articles) -->
-<section class="section">
+<!-- Section 14: Blog Previews (3 Featured Articles) -->
+<section class="section section--grey">
   <div class="container">
     <div class="section-header" data-reveal>
       <span class="eyebrow">Customer Guides</span>
@@ -467,8 +430,8 @@ export function buildHomePage(blogs, districts) {
       <p class="lead">Practical guides written to help homeowners, builders and contractors choose the right specifications.</p>
     </div>
     <div class="grid grid-3">
-      ${blogs.slice(0, 3).map((b, i) => `<article class="card" data-reveal data-reveal-delay="${i * 80}">
-        ${renderAssetSlot({ id: b.assetId, folder: 'blogs', filename: b.image, ratio: '16/9', width: 1200, height: 675, alt: b.imageAlt })}
+      ${[blogs[0], blogs[1], blogs[6]].filter(Boolean).map((b, i) => `<article class="card" data-reveal data-reveal-delay="${i * 90}">
+        ${renderAssetSlot({ id: b.assetId, folder: 'blogs', filename: b.image, ratio: '16/9', width: 1024, height: 576, alt: b.imageAlt })}
         <div class="card__body">
           <span class="card__tag">${escapeHtml(b.category)}</span>
           <h3 class="card__title"><a href="blog/${b.slug}/">${escapeHtml(b.title)}</a></h3>
@@ -485,8 +448,8 @@ export function buildHomePage(blogs, districts) {
   </div>
 </section>
 
-<!-- Section 16: Customer Testimonials (Immediately Above Homepage FAQs!) -->
-<section class="section section--grey" id="customer-testimonials">
+<!-- Section 15: Customer Testimonials (Immediately Above Homepage FAQs!) -->
+<section class="section" id="customer-testimonials">
   <div class="container">
     <div class="section-header section-header--center" data-reveal>
       <span class="eyebrow">Customer Feedback</span>
@@ -511,16 +474,16 @@ export function buildHomePage(blogs, districts) {
   </div>
 </section>
 
-<!-- Section 17: Homepage FAQs (Exactly 6 FAQs, Immediately Below Testimonials) -->
+<!-- Section 16: Homepage FAQs (Exactly 6 FAQs, Immediately Below Testimonials) -->
 ${renderFaqSection({
   id: 'home-faq',
   heading: 'Frequently Asked Questions',
   eyebrow: 'Quick Answers',
   items: HOME_FAQS,
-  grey: false
+  grey: true
 })}
 
-<!-- Section 18: Final Conversion Banner -->
+<!-- Section 17: Final Conversion Banner -->
 ${renderCtaBanner({})}`;
 
   return {
@@ -529,6 +492,7 @@ ${renderCtaBanner({})}`;
     description: 'Explore uPVC doors and windows from Badshah Enterprises in Sahibganj, Jharkhand. Contact our manufacturing team for product enquiries and quotations.',
     activeNav: 'home',
     pageType: 'homepage',
+    ogImage: 'assets/images/hero/home-hero-upvc-doors-windows-jharkhand.webp',
     schemas: [orgSchema()],
     bodyHtml
   };

@@ -393,6 +393,121 @@ export const BLOGS = [
       { label: 'uPVC Sliding Doors', href: 'products/upvc-sliding-doors/' },
       { label: 'Ranchi District Guide', href: 'service-areas/ranchi/' }
     ]
+  },
+  {
+    slug: 'why-manufacturing-businesses-need-seo-friendly-websites',
+    category: 'Digital Strategy',
+    title: 'Why Every Manufacturing Business Needs an SEO-Friendly Website',
+    seoTitle: 'Why Manufacturers Need an SEO-Friendly Website | Noor Web',
+    metaDescription: 'Discover how responsive, SEO-friendly websites help manufacturers showcase products, build customer trust and encourage direct enquiries.',
+    excerpt: 'How structured product catalogues, fast WebP visuals, mobile usability and search-friendly content help manufacturers connect directly with buyers.',
+    image: 'blog-noor-web-manufacturing-website-seo.webp',
+    imageAlt: 'Laptop and smartphone displaying an illustrative manufacturing product catalogue website',
+    assetId: 'BLOG-07',
+    customCtaLabel: 'Explore Noor Web',
+    customCtaHref: '../../noor-web/',
+    sections: [
+      {
+        id: 'intro-digital-presence',
+        heading: 'Why an Online Presence Matters for Manufacturers',
+        paragraphs: [
+          'Before homeowners, civil contractors or project engineers visit a workshop or call a local manufacturer, they routinely search online to compare frame materials, inspect product styles and verify business locations. Without an organized website, manufacturers miss out on informing buyers while they are actively researching options.',
+          'A dedicated business website serves as a central, always-accessible reference—bringing together verified addresses, telephone numbers, product details and practical buying guidance in one reliable place.'
+        ]
+      },
+      {
+        id: 'digital-product-catalogue',
+        heading: 'Turning a Website into a Digital Product Catalogue',
+        paragraphs: [
+          'Custom manufacturing rarely fits an instant online shopping cart. Instead, dedicated category and individual product pages allow buyers to explore options such as uPVC sliding windows and uPVC sliding doors at their own pace.',
+          'Clear descriptions, honest application examples, high-clarity visuals and prominent quotation buttons prepare customers for productive phone or WhatsApp conversations rather than starting every enquiry from scratch.'
+        ]
+      },
+      {
+        id: 'responsive-design',
+        heading: 'Why Responsive Design Is Important',
+        paragraphs: [
+          'Decision-makers browse across smartphones on construction sites, tablets during client meetings and desktop monitors in offices. A responsive interface adapts fluidly across screen widths with legible typography, touch-friendly navigation and accessible enquiry buttons—without awkward horizontal scrolling or clipped layouts.'
+        ]
+      },
+      {
+        id: 'how-seo-supports-discovery',
+        heading: 'How SEO Supports Product Discovery',
+        paragraphs: [
+          'Search engine optimization aligns each page with genuine buyer questions. Descriptive page titles, concise meta descriptions, clean URLs, logical H1–H3 heading hierarchies, accurate image ALT attributes and thoughtful internal links help search engines understand what a manufacturer offers—without relying on keyword stuffing or unrealistic ranking promises.'
+        ]
+      },
+      {
+        id: 'service-areas-clarity',
+        heading: 'Helping Customers Find Relevant Service Areas',
+        paragraphs: [
+          'Buyers frequently want to know whether a manufacturer based in one district accepts enquiries or coordinates delivery to neighbouring areas. Well-researched, honest service-area pages provide locally relevant buying guidance while staying transparent about actual factory locations rather than publishing repetitive doorway pages.'
+        ]
+      },
+      {
+        id: 'fast-loading-images',
+        heading: 'Why Fast-Loading Product Images Matter',
+        paragraphs: [
+          'Visual clarity helps buyers judge frame proportions, tracks and glazing details, yet heavy unoptimized images frustrate mobile visitors on slower connections. Using properly sized WebP photographs, explicit width and height attributes to prevent layout shifts, and lazy loading below the fold keeps pages brisk without sacrificing visual detail.'
+        ]
+      },
+      {
+        id: 'direct-customer-enquiries',
+        heading: 'Generating Direct Customer Enquiries',
+        paragraphs: [
+          'For custom-built manufacturing products, direct WhatsApp links and click-to-call phone buttons often reduce friction compared with long static forms. Visitors can immediately share site photos, rough measurements and location details with the factory team—understanding clearly that an enquiry click starts a quotation conversation rather than confirming an automated order.'
+        ]
+      },
+      {
+        id: 'building-trust',
+        heading: 'Building Trust Through Accurate Business Information',
+        paragraphs: [
+          'Credibility grows from transparency: verified factory and shop addresses, consistent contact numbers, honest material explanations, clear warranty and delivery policy drafts, and authentic photography rather than fabricated client counts or unverified review stars.'
+        ]
+      },
+      {
+        id: 'practical-example',
+        heading: "Practical Example: A uPVC Manufacturer's Website",
+        paragraphs: [
+          'The Badshah Enterprises website demonstrates this manufacturing-catalogue approach in practice: dedicated pages for uPVC windows, doors, sliding windows and sliding doors, factory details in Jonka, Tinpahar, Sahibganj, district-level purchasing guidance across Jharkhand, educational buyer articles and direct WhatsApp/call entry points. These represent structural development scope rather than claimed traffic or sales outcomes.'
+        ]
+      },
+      {
+        id: 'choosing-partner-and-noor-web',
+        heading: 'Choosing a Website Development Partner & About Noor Web',
+        paragraphs: [
+          'When evaluating an agency, manufacturers should look for responsive testing across real devices, clean technical SEO foundations, honest content practices and clear ownership of business assets. Transparent communication around scope and post-launch maintenance matters just as much as visual polish.',
+          'This website was designed by Noor Web, a website development and digital marketing agency based in Ambernath West, Maharashtra (https://noorweb.in/). Alongside responsive web design and SEO, Noor Web advertises Google Business Profile optimization, Meta advertising and Google Ads services. You can learn more about the agency on our dedicated Noor Web partner page.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'Why do manufacturing businesses need a website?',
+        a: 'A website gives homeowners, builders and commercial buyers 24/7 access to product categories, manufacturing details, service-area guidance and direct contact channels before they request a quotation.'
+      },
+      {
+        q: 'Can a product catalogue website work without e-commerce?',
+        a: 'Yes. Custom-sized products such as uPVC doors and windows often convert better through direct WhatsApp and phone quotation discussions rather than fixed-price shopping carts.'
+      },
+      {
+        q: 'Why is mobile responsiveness important for manufacturers?',
+        a: 'Many buyers and contractors search on smartphones directly from project sites, so readable text, fast WebP images and easy-to-tap call or WhatsApp buttons are essential.'
+      },
+      {
+        q: 'Can SEO guarantee first-page Google rankings?',
+        a: 'No ethical agency or SEO practice can guarantee fixed Google rankings. Sound technical structure, helpful original content and accurate business information improve eligibility and discoverability over time.'
+      },
+      {
+        q: 'What services does Noor Web provide?',
+        a: 'According to its official website (noorweb.in), Noor Web provides website design and development, SEO, Google Business Profile optimization, Meta advertising and Google Ads services.'
+      }
+    ],
+    relatedLinks: [
+      { label: 'Explore Noor Web', href: 'noor-web/' },
+      { label: 'uPVC Buying Guide', href: 'blog/upvc-doors-windows-buying-guide-jharkhand/' },
+      { label: 'Direct Manufacturer Guide', href: 'blog/buying-upvc-direct-from-manufacturer/' }
+    ]
   }
 ];
 
@@ -459,6 +574,12 @@ export function renderBlogPostPage(blog, allBlogs, districts) {
 
         ${sectionsHtml}
 
+        ${blog.customCtaHref ? `<section id="conclusion" style="margin-top:2rem;">
+  <h2>Conclusion</h2>
+  <p>A clear product catalogue, fast-loading responsive visuals, helpful technical guides and transparent contact options help manufacturing businesses serve modern buyers effectively without inflated claims.</p>
+  <p><a class="btn btn--navy btn--sm" href="${blog.customCtaHref}">${escapeHtml(blog.customCtaLabel || 'Explore More')}</a></p>
+</section>` : ''}
+
         <div class="feature-card" style="margin-top:2.25rem;background:var(--color-grey);">
           <h3>Explore Related Pages</h3>
           <div class="cluster" style="margin-top:0.75rem;">
@@ -513,6 +634,7 @@ export function renderBlogPostPage(blog, allBlogs, districts) {
     description: blog.metaDescription,
     activeNav: 'blog',
     pageType: 'blog_article',
+    ogImage: `assets/images/blogs/${blog.image}`,
     breadcrumbs: [
       { label: 'Home', href: '' },
       { label: 'Blog', href: 'blog/' },

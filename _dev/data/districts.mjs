@@ -16,7 +16,7 @@ export function renderDistrictPage(district, allDistricts) {
 
   const extraImagesHtml = district.extraImages
     ? `<div class="grid grid-2" style="margin-top:24px;">
-        ${district.extraImages.map((img) => renderAssetSlot({ id: img.id, folder: 'service-areas', filename: img.filename, ratio: '4/3', width: 1200, height: 900, alt: img.alt, prefix })).join('\n')}
+        ${district.extraImages.map((img) => `<div data-reveal>${renderAssetSlot({ id: img.id, folder: 'service-areas', filename: img.filename, ratio: '4/3', width: 1024, height: 768, alt: img.alt, prefix, caption: 'Illustrative uPVC workshop/showroom view.' })}</div>`).join('\n')}
       </div>`
     : '';
 
@@ -269,6 +269,7 @@ ${renderCtaBanner({
     description: district.metaDescription,
     activeNav: 'service-areas',
     pageType: 'district_landing',
+    ogImage: `assets/images/service-areas/${district.heroImage}`,
     breadcrumbs,
     schemas: [breadcrumbSchema(breadcrumbs)],
     bodyHtml

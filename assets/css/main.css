@@ -45,10 +45,10 @@
   --shadow-lg: 0 18px 44px rgba(16, 38, 109, 0.14);
 
   /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 200ms;
-  --dur-med: 300ms;
-  --dur-reveal: 620ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 220ms;
+  --dur-med: 340ms;
+  --dur-reveal: 850ms;
 }
 
 /* Base Reset */
@@ -274,27 +274,36 @@ li {
    ========================================================================== */
 html.js-ready [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translate3d(0, 34px, 0);
   transition: opacity var(--dur-reveal) var(--ease-out),
               transform var(--dur-reveal) var(--ease-out);
   will-change: opacity, transform;
 }
 
 html.js-ready [data-reveal="left"] {
-  transform: translateX(-20px);
+  transform: translate3d(-32px, 0, 0);
 }
 
 html.js-ready [data-reveal="right"] {
-  transform: translateX(20px);
+  transform: translate3d(32px, 0, 0);
 }
 
 html.js-ready [data-reveal="scale"] {
-  transform: scale(0.97);
+  transform: scale(0.95);
 }
 
 html.js-ready [data-reveal].is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+}
+
+html.js-ready [data-reveal] .media-frame img {
+  transform: scale(1.05);
+  transition: transform 950ms var(--ease-out);
+}
+
+html.js-ready [data-reveal].is-visible .media-frame img {
+  transform: scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {

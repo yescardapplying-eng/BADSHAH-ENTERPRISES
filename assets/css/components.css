@@ -1,57 +1,7 @@
 /* ==========================================================================
    Badshah Enterprises - UI Components (components.css)
-   Header, Footer, Cards, Buttons, Carousels, FAQs, Asset Slots, Maps
+   Header, Footer, Cards, Buttons, Carousels, FAQs, Media Frames, Maps
    ========================================================================== */
-
-/* ---------- Announcement Bar ---------- */
-.announcement-bar {
-  background-color: var(--color-navy);
-  color: var(--color-white);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  padding: 8px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.announcement-bar__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-}
-
-.announcement-bar__text {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.announcement-bar__badge {
-  background: var(--color-yellow);
-  color: var(--color-navy);
-  font-weight: 700;
-  font-size: 0.72rem;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.announcement-bar__links {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-}
-
-.announcement-bar a {
-  color: var(--color-yellow);
-  font-weight: 600;
-}
-
-.announcement-bar a:hover {
-  color: var(--color-white);
-}
 
 /* ---------- Sticky Header & Navigation ---------- */
 .site-header {
@@ -477,29 +427,38 @@
   position: relative;
   background: linear-gradient(135deg, #F8FAFC 0%, #EDF2FA 100%);
   border-bottom: 1px solid var(--color-border);
-  padding-block: 36px 44px;
-}
-
-.hero--dark {
-  background: linear-gradient(135deg, var(--color-navy-dark) 0%, var(--color-navy) 100%);
-  color: var(--color-white);
-  border-bottom: 0;
-}
-
-.hero--dark h1,
-.hero--dark p {
-  color: var(--color-white);
-}
-
-.hero--dark .lead {
-  color: rgba(255, 255, 255, 0.88);
+  padding-block: 24px 32px;
 }
 
 .hero__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 28px;
+  gap: 20px;
   align-items: center;
+}
+
+.home-hero-picture {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: var(--color-grey);
+}
+
+.home-hero-picture img {
+  width: 100%;
+  height: auto;
+  max-height: 430px;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (min-width: 768px) {
+  .home-hero-picture img {
+    max-height: none;
+    aspect-ratio: 16 / 9;
+  }
 }
 
 .hero__subtitle {
@@ -778,12 +737,24 @@
   transition: transform 420ms var(--ease-out);
 }
 
-.card:hover .media-frame img {
+.card:hover .media-frame img,
+html.js-ready [data-reveal].is-visible .card:hover .media-frame img {
   transform: scale(1.03);
+}
+
+.media-frame--contain {
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .media-frame--contain img {
   object-fit: contain;
+}
+
+.media-caption {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
 }
 
 /* ---------- Process Steps ---------- */
