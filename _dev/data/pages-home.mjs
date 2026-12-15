@@ -204,7 +204,7 @@ export function buildHomePage(blogs, districts) {
   </div>
 </section>
 
-<!-- Section 06: Product Benefits -->
+<!-- Section 06: Product Benefits (3 Visible + View More -> 6 Total) -->
 <section class="section section--grey">
   <div class="container">
     <div class="section-header section-header--center" data-reveal>
@@ -212,57 +212,63 @@ export function buildHomePage(blogs, districts) {
       <h2>Benefits of Modern uPVC Doors &amp; Windows</h2>
       <p class="lead">Actual performance depends on appropriate profile selection, glazing, sealing, hardware and installation quality.</p>
     </div>
-    <div class="grid grid-3">
+    <div class="grid grid-3" id="home-benefits-grid">
       <article class="feature-card" data-reveal>
         <div class="feature-card__icon">01</div>
         <h3>Noise Reduction</h3>
         <p style="color:var(--color-text-muted);margin:0;">Suitable glazing, sealing and frame configurations can help reduce external noise.</p>
       </article>
-      <article class="feature-card" data-reveal data-reveal-delay="80">
+      <article class="feature-card" data-reveal data-reveal-delay="120">
         <div class="feature-card__icon">02</div>
         <h3>Weather Resistance</h3>
         <p style="color:var(--color-text-muted);margin:0;">Correctly specified and installed products can help protect interiors against wind and rain exposure.</p>
       </article>
-      <article class="feature-card" data-reveal data-reveal-delay="160">
+      <article class="feature-card" data-reveal data-reveal-delay="240">
         <div class="feature-card__icon">03</div>
         <h3>Energy Efficiency</h3>
         <p style="color:var(--color-text-muted);margin:0;">Appropriate glazing and frame configurations can help improve thermal insulation.</p>
       </article>
-      <article class="feature-card" data-reveal>
+      <article class="feature-card is-collapsed-extra" data-extra-item>
         <div class="feature-card__icon">04</div>
         <h3>Low Maintenance</h3>
         <p style="color:var(--color-text-muted);margin:0;">uPVC generally requires routine cleaning rather than regular painting or polishing.</p>
       </article>
-      <article class="feature-card" data-reveal data-reveal-delay="80">
+      <article class="feature-card is-collapsed-extra" data-extra-item>
         <div class="feature-card__icon">05</div>
         <h3>Modern Appearance</h3>
         <p style="color:var(--color-text-muted);margin:0;">Clean frame designs can complement contemporary interiors and building styles.</p>
       </article>
-      <article class="feature-card" data-reveal data-reveal-delay="160">
+      <article class="feature-card is-collapsed-extra" data-extra-item>
         <div class="feature-card__icon">06</div>
         <h3>Practical Functionality</h3>
         <p style="color:var(--color-text-muted);margin:0;">Different opening styles can accommodate varying ventilation and space requirements.</p>
       </article>
     </div>
+    <div class="cluster" style="justify-content:center;margin-top:24px;">
+      <button type="button" class="btn btn--outline" data-expand-target="home-benefits-grid" data-more-label="View More" data-less-label="Show Less" aria-expanded="false">View More</button>
+    </div>
   </div>
 </section>
 
-<!-- Section 07: Why Choose Badshah Enterprises -->
+<!-- Section 07: Why Choose Badshah Enterprises (3 Visible + View More -> 8 Total) -->
 <section class="section">
   <div class="container">
     <div class="section-header" data-reveal>
       <span class="eyebrow">Why Choose Us</span>
       <h2>Why Choose Badshah Enterprises?</h2>
     </div>
-    <div class="grid grid-4">
+    <div class="grid grid-3" id="home-why-grid">
       <div class="feature-card" data-reveal><h3>Own Manufacturing Facility</h3><p style="color:var(--color-text-muted);margin:0;">Frames fabricated at our facility in Jonka, Tinpahar, Sahibganj rather than resold anonymously.</p></div>
-      <div class="feature-card" data-reveal data-reveal-delay="60"><h3>Direct Manufacturer Communication</h3><p style="color:var(--color-text-muted);margin:0;">Speak straight with our team about dimensions, glazing, hardware and project schedules.</p></div>
-      <div class="feature-card" data-reveal data-reveal-delay="120"><h3>Product-Focused Guidance</h3><p style="color:var(--color-text-muted);margin:0;">Practical advice matching room ventilation, clearance and opening sizes to suitable designs.</p></div>
-      <div class="feature-card" data-reveal data-reveal-delay="180"><h3>Free Quotation</h3><p style="color:var(--color-text-muted);margin:0;">Share your opening list on WhatsApp or call to review clear, requirement-based pricing.</p></div>
-      <div class="feature-card" data-reveal><h3>Site Measurement Availability</h3><p style="color:var(--color-text-muted);margin:0;">Free site visit and measurement advertised—confirm availability for your district and order size.</p></div>
-      <div class="feature-card" data-reveal data-reveal-delay="60"><h3>Local Business Presence</h3><p style="color:var(--color-text-muted);margin:0;">Physical workshop in Jonka, Tinpahar and shop presence in Udhwa, Sahibganj.</p></div>
-      <div class="feature-card" data-reveal data-reveal-delay="120"><h3>Applicable Promotional Offers</h3><p style="color:var(--color-text-muted);margin:0;">Explore promotional discounts and multi-window delivery offers subject to confirmed terms.</p></div>
-      <div class="feature-card" data-reveal data-reveal-delay="180"><h3>Warranty Support</h3><p style="color:var(--color-text-muted);margin:0;">Advertised 20-year warranty—review exact component coverage and conditions before ordering.</p></div>
+      <div class="feature-card" data-reveal data-reveal-delay="120"><h3>Direct Manufacturer Communication</h3><p style="color:var(--color-text-muted);margin:0;">Speak straight with our team about dimensions, glazing, hardware and project schedules.</p></div>
+      <div class="feature-card" data-reveal data-reveal-delay="240"><h3>Product-Focused Guidance</h3><p style="color:var(--color-text-muted);margin:0;">Practical advice matching room ventilation, clearance and opening sizes to suitable designs.</p></div>
+      <div class="feature-card is-collapsed-extra" data-extra-item><h3>Free Quotation</h3><p style="color:var(--color-text-muted);margin:0;">Share your opening list on WhatsApp or call to review clear, requirement-based pricing.</p></div>
+      <div class="feature-card is-collapsed-extra" data-extra-item><h3>Site Measurement Availability</h3><p style="color:var(--color-text-muted);margin:0;">Free site visit and measurement advertised—confirm availability for your district and order size.</p></div>
+      <div class="feature-card is-collapsed-extra" data-extra-item><h3>Local Business Presence</h3><p style="color:var(--color-text-muted);margin:0;">Physical workshop in Jonka, Tinpahar and shop presence in Udhwa, Sahibganj.</p></div>
+      <div class="feature-card is-collapsed-extra" data-extra-item><h3>Applicable Promotional Offers</h3><p style="color:var(--color-text-muted);margin:0;">Explore promotional discounts and multi-window delivery offers subject to confirmed terms.</p></div>
+      <div class="feature-card is-collapsed-extra" data-extra-item><h3>Warranty Support</h3><p style="color:var(--color-text-muted);margin:0;">Advertised 20-year warranty—review exact component coverage and conditions before ordering.</p></div>
+    </div>
+    <div class="cluster" style="margin-top:24px;">
+      <button type="button" class="btn btn--outline" data-expand-target="home-why-grid" data-more-label="View More" data-less-label="Show Less" aria-expanded="false">View More</button>
     </div>
   </div>
 </section>
@@ -292,7 +298,7 @@ export function buildHomePage(blogs, districts) {
   </div>
 </section>
 
-<!-- Section 09: Special Offers -->
+<!-- Section 09: Special Offers (2 Visible + View More -> 5 Total) -->
 <section class="section">
   <div class="container">
     <div class="section-header" data-reveal>
@@ -300,32 +306,32 @@ export function buildHomePage(blogs, districts) {
       <h2>Explore Our Latest Offers</h2>
       <p class="lead">Review current promotional highlights and confirm exact eligibility, locations and validity directly with our team.</p>
     </div>
-    <div class="grid grid-3">
+    <div class="grid grid-2" id="home-offers-grid">
       <article class="offer-card offer-card--featured" data-reveal>
         <span class="card__tag card__tag--alert">Limited Offer</span>
         <h3>Up to 10% Instant Discount</h3>
         <p>Available on eligible uPVC door and window products—confirm applicable items and current validity when requesting your quotation.</p>
         <div class="offer-card__meta">Subject to eligible products &amp; confirmation.</div>
       </article>
-      <article class="offer-card" data-reveal data-reveal-delay="70">
+      <article class="offer-card" data-reveal data-reveal-delay="120">
         <span class="card__tag card__tag--promo">Delivery Offer</span>
         <h3>Free Home Delivery on 5 Windows</h3>
         <p>Advertised free delivery associated with the purchase of five uPVC windows—confirm exact quantity rules and serviceable locations.</p>
         <div class="offer-card__meta">Confirm route &amp; minimum order terms.</div>
       </article>
-      <article class="offer-card" data-reveal data-reveal-delay="140">
+      <article class="offer-card is-collapsed-extra" data-extra-item>
         <span class="card__tag">Site Support</span>
         <h3>Free Site Visit &amp; Measurement</h3>
         <p>Verify opening dimensions accurately before production—confirm whether free measurement covers your district and project size.</p>
         <div class="offer-card__meta">Confirm location coverage with our team.</div>
       </article>
-      <article class="offer-card" data-reveal>
+      <article class="offer-card is-collapsed-extra" data-extra-item>
         <span class="card__tag">Planning</span>
         <h3>Free Quotation</h3>
         <p>Share your approximate sizes, quantity and design preferences on WhatsApp or call to receive a transparent requirement discussion.</p>
         <div class="offer-card__meta">No obligation enquiry via WhatsApp or call.</div>
       </article>
-      <article class="offer-card" data-reveal data-reveal-delay="70">
+      <article class="offer-card is-collapsed-extra" data-extra-item>
         <span class="card__tag card__tag--promo">Long-Term Care</span>
         <h3>Advertised 20-Year Warranty</h3>
         <p>Review exact covered components, exclusions and maintenance terms directly before finalizing your order.</p>
@@ -333,13 +339,13 @@ export function buildHomePage(blogs, districts) {
       </article>
     </div>
     <div class="cluster" style="margin-top:24px;">
-      <a class="btn btn--navy" href="offers/">View Offers</a>
+      <button type="button" class="btn btn--outline" data-expand-target="home-offers-grid" data-more-label="View More" data-less-label="Show Less" aria-expanded="false">View More</button>
       <a class="btn btn--whatsapp" href="${offerWa}" target="_blank" rel="noopener noreferrer" data-track-event="offer_enquiry_click" data-channel="whatsapp">${WA_SVG} Get Quote</a>
     </div>
   </div>
 </section>
 
-<!-- Section 10: Product Applications -->
+<!-- Section 10: Product Applications (2 Visible + View More -> 4 Total) -->
 <section class="section section--grey">
   <div class="container">
     <div class="section-header" data-reveal>
@@ -347,28 +353,31 @@ export function buildHomePage(blogs, districts) {
       <h2>uPVC Solutions for Different Spaces</h2>
       <p class="lead">Representative space types where uPVC doors and windows can be specified according to room requirements.</p>
     </div>
-    <div class="grid grid-4">
+    <div class="grid grid-2" id="home-apps-grid">
       <article class="card" data-reveal>
-        ${renderAssetSlot({ id: 'APP-HOME', folder: 'applications', filename: 'application-upvc-residential-home.webp', ratio: '4/3', width: 1200, height: 900, alt: 'Residential home suited for uPVC doors and windows' })}
+        ${renderAssetSlot({ id: 'APP-HOME', folder: 'applications', filename: 'application-upvc-residential-home.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Residential home suited for uPVC doors and windows' })}
         <div class="card__body"><h3 class="card__title">Residential Homes</h3><p class="card__text">Practical windows and doors for bedrooms, kitchens and living rooms.</p></div>
       </article>
-      <article class="card" data-reveal data-reveal-delay="70">
-        ${renderAssetSlot({ id: 'APP-APT', folder: 'applications', filename: 'application-upvc-apartment.webp', ratio: '4/3', width: 1200, height: 900, alt: 'Apartment spaces using compact uPVC sliding windows' })}
+      <article class="card" data-reveal data-reveal-delay="120">
+        ${renderAssetSlot({ id: 'APP-APT', folder: 'applications', filename: 'application-upvc-apartment.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Apartment spaces using compact uPVC sliding windows' })}
         <div class="card__body"><h3 class="card__title">Apartments</h3><p class="card__text">Space-efficient horizontal sliding operation for multi-storey flats.</p></div>
       </article>
-      <article class="card" data-reveal data-reveal-delay="140">
-        ${renderAssetSlot({ id: 'APP-BAL', folder: 'applications', filename: 'application-upvc-balcony.webp', ratio: '4/3', width: 1200, height: 900, alt: 'Balcony opening suited for glazed uPVC sliding doors' })}
+      <article class="card is-collapsed-extra" data-extra-item>
+        ${renderAssetSlot({ id: 'APP-BAL', folder: 'applications', filename: 'application-upvc-balcony.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Balcony opening suited for glazed uPVC sliding doors' })}
         <div class="card__body"><h3 class="card__title">Balconies</h3><p class="card__text">Glazed sliding doors allowing daylight and unobstructed patio access.</p></div>
       </article>
-      <article class="card" data-reveal data-reveal-delay="210">
-        ${renderAssetSlot({ id: 'APP-COM', folder: 'applications', filename: 'application-upvc-commercial-space.webp', ratio: '4/3', width: 1200, height: 900, alt: 'Commercial space suited for clean uPVC partitions and windows' })}
+      <article class="card is-collapsed-extra" data-extra-item>
+        ${renderAssetSlot({ id: 'APP-COM', folder: 'applications', filename: 'application-upvc-commercial-space.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Commercial space suited for clean uPVC partitions and windows' })}
         <div class="card__body"><h3 class="card__title">Commercial &amp; Renovation</h3><p class="card__text">Suitable for offices, clinics, new construction and frame upgrades.</p></div>
       </article>
+    </div>
+    <div class="cluster" style="margin-top:24px;">
+      <button type="button" class="btn btn--outline" data-expand-target="home-apps-grid" data-more-label="View More" data-less-label="Show Less" aria-expanded="false">View More</button>
     </div>
   </div>
 </section>
 
-<!-- Section 11: Design Inspiration Showcase -->
+<!-- Section 11: Design Inspiration Showcase (2 Visible + View Projects CTA -> Full Page) -->
 <section class="section">
   <div class="container">
     <div class="section-header" data-reveal>
@@ -376,14 +385,12 @@ export function buildHomePage(blogs, districts) {
       <h2>Illustrative uPVC Product Applications</h2>
       <p class="lead">Representative window, balcony sliding door and installation concepts to help plan your residential or commercial openings.</p>
     </div>
-    <div class="grid grid-4">
+    <div class="grid grid-2">
       <div data-reveal>${renderAssetSlot({ id: 'PROJ-01', folder: 'projects', filename: 'project-upvc-windows-01.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative wide uPVC window assembly with upper transom glazing', caption: 'Illustrative transom window layout.' })}</div>
-      <div data-reveal data-reveal-delay="80">${renderAssetSlot({ id: 'PROJ-02', folder: 'projects', filename: 'project-upvc-windows-02.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative technician team fitting a white uPVC sliding window', caption: 'Illustrative window fitting concept.' })}</div>
-      <div data-reveal data-reveal-delay="160">${renderAssetSlot({ id: 'PROJ-03', folder: 'projects', filename: 'project-upvc-sliding-door-01.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative three-panel white uPVC balcony sliding door', caption: 'Illustrative balcony sliding door.' })}</div>
-      <div data-reveal data-reveal-delay="240">${renderAssetSlot({ id: 'PROJ-04', folder: 'projects', filename: 'project-upvc-installation-01.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative technician checking sliding door alignment on site', caption: 'Illustrative door alignment check.' })}</div>
+      <div data-reveal data-reveal-delay="120">${renderAssetSlot({ id: 'PROJ-02', folder: 'projects', filename: 'project-upvc-windows-02.webp', ratio: '4/3', width: 1024, height: 768, alt: 'Illustrative technician team fitting a white uPVC sliding window', caption: 'Illustrative window fitting concept.' })}</div>
     </div>
-    <div class="cluster" style="margin-top:20px;">
-      <a class="btn btn--outline" href="projects/">View Projects</a>
+    <div class="cluster" style="margin-top:24px;">
+      <a class="btn btn--primary" href="projects/">View Projects</a>
     </div>
   </div>
 </section>
@@ -404,24 +411,24 @@ export function buildHomePage(blogs, districts) {
   </div>
 </section>
 
-<!-- Section 13: Service Areas -->
+<!-- Section 13: Service Areas (8 Popular Districts + Service Areas CTA -> All 24) -->
 <section class="section">
   <div class="container">
     <div class="section-header" data-reveal>
       <span class="eyebrow">Jharkhand Coverage</span>
       <h2>Explore Our Service Areas in Jharkhand</h2>
-      <p class="lead">Badshah Enterprises is based in Sahibganj, Jharkhand. Select your district to explore relevant uPVC window and door guidance and contact our team to confirm delivery availability.</p>
+      <p class="lead">Badshah Enterprises is based in Sahibganj, Jharkhand. Explore popular Jharkhand district pages below or view all 24 districts to confirm delivery availability.</p>
     </div>
-    <div class="district-grid">
-      ${districts.map((d) => `<a class="district-pill" href="service-areas/${d.slug}/" data-reveal><span>${escapeHtml(d.name)}</span><span class="district-pill__hi">${escapeHtml(d.hindi)}</span></a>`).join('\n      ')}
+    <div class="district-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">
+      ${districts.filter((d) => ['sahibganj', 'ranchi', 'dhanbad', 'bokaro', 'east-singhbhum', 'deoghar', 'dumka', 'hazaribagh'].includes(d.slug)).map((d) => `<a class="district-pill" href="service-areas/${d.slug}/" data-reveal><span>${escapeHtml(d.name)}</span><span class="district-pill__hi">${escapeHtml(d.hindi)}</span></a>`).join('\n      ')}
     </div>
-    <div class="cluster" style="margin-top:22px;">
+    <div class="cluster" style="margin-top:24px;">
       <a class="btn btn--navy" href="service-areas/">Service Areas</a>
     </div>
   </div>
 </section>
 
-<!-- Section 14: Blog Previews (3 Featured Articles) -->
+<!-- Section 14: Blog Previews (2 Featured Articles + Explore More -> All 7) -->
 <section class="section section--grey">
   <div class="container">
     <div class="section-header" data-reveal>
@@ -429,8 +436,8 @@ export function buildHomePage(blogs, districts) {
       <h2>Helpful Guides for uPVC Doors &amp; Windows</h2>
       <p class="lead">Practical guides written to help homeowners, builders and contractors choose the right specifications.</p>
     </div>
-    <div class="grid grid-3">
-      ${[blogs[0], blogs[1], blogs[6]].filter(Boolean).map((b, i) => `<article class="card" data-reveal data-reveal-delay="${i * 90}">
+    <div class="grid grid-2">
+      ${[blogs[0], blogs[1]].filter(Boolean).map((b, i) => `<article class="card" data-reveal data-reveal-delay="${i * 120}">
         ${renderAssetSlot({ id: b.assetId, folder: 'blogs', filename: b.image, ratio: '16/9', width: 1024, height: 576, alt: b.imageAlt })}
         <div class="card__body">
           <span class="card__tag">${escapeHtml(b.category)}</span>
@@ -442,7 +449,7 @@ export function buildHomePage(blogs, districts) {
         </div>
       </article>`).join('\n')}
     </div>
-    <div class="cluster" style="margin-top:22px;">
+    <div class="cluster" style="margin-top:24px;">
       <a class="btn btn--outline" href="blog/">Explore More</a>
     </div>
   </div>

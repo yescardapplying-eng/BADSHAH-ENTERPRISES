@@ -45,10 +45,10 @@
   --shadow-lg: 0 18px 44px rgba(16, 38, 109, 0.14);
 
   /* Motion */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-fast: 220ms;
-  --dur-med: 340ms;
-  --dur-reveal: 850ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 240ms;
+  --dur-med: 380ms;
+  --dur-reveal: 1050ms;
 }
 
 /* Base Reset */
@@ -270,26 +270,73 @@ li {
 }
 
 /* ==========================================================================
-   Scroll-Triggered Reveal Animations (Progressive & Fail-Safe)
+   Hero Entrance & Scroll-Triggered Reveal Animations (Desktop & Mobile)
    ========================================================================== */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroImageIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.hero .eyebrow {
+  animation: heroFadeUp 850ms var(--ease-out) 120ms both;
+}
+
+.hero h1 {
+  animation: heroFadeUp 900ms var(--ease-out) 220ms both;
+}
+
+.hero .hero__subtitle {
+  animation: heroFadeUp 900ms var(--ease-out) 320ms both;
+}
+
+.hero .lead {
+  animation: heroFadeUp 900ms var(--ease-out) 400ms both;
+}
+
+.hero .hero__actions {
+  animation: heroFadeUp 900ms var(--ease-out) 500ms both;
+}
+
+.hero .home-hero-picture,
+.hero .hero__grid > div:last-child .media-frame {
+  animation: heroImageIn 1050ms var(--ease-out) 260ms both;
+}
+
 html.js-ready [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 34px, 0);
+  transform: translate3d(0, 42px, 0) scale(0.98);
   transition: opacity var(--dur-reveal) var(--ease-out),
               transform var(--dur-reveal) var(--ease-out);
   will-change: opacity, transform;
 }
 
 html.js-ready [data-reveal="left"] {
-  transform: translate3d(-32px, 0, 0);
+  transform: translate3d(-40px, 0, 0);
 }
 
 html.js-ready [data-reveal="right"] {
-  transform: translate3d(32px, 0, 0);
+  transform: translate3d(40px, 0, 0);
 }
 
 html.js-ready [data-reveal="scale"] {
-  transform: scale(0.95);
+  transform: scale(0.94);
 }
 
 html.js-ready [data-reveal].is-visible {
@@ -298,12 +345,24 @@ html.js-ready [data-reveal].is-visible {
 }
 
 html.js-ready [data-reveal] .media-frame img {
-  transform: scale(1.05);
-  transition: transform 950ms var(--ease-out);
+  transform: scale(1.06);
+  transition: transform 1100ms var(--ease-out);
 }
 
 html.js-ready [data-reveal].is-visible .media-frame img {
   transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .eyebrow,
+  .hero h1,
+  .hero .hero__subtitle,
+  .hero .lead,
+  .hero .hero__actions,
+  .hero .home-hero-picture,
+  .hero .media-frame {
+    animation: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

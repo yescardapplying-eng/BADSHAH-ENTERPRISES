@@ -273,10 +273,6 @@ export function renderPage({
     .map((d) => `<li><a href="${prefix}service-areas/${d.slug}/">${escapeHtml(d.name)} (${escapeHtml(d.hindi)})</a></li>`)
     .join('');
 
-  const footerDistrictItems = districts
-    .map((d) => `<li><a href="${prefix}service-areas/${d.slug}/">${escapeHtml(d.name)}</a></li>`)
-    .join('');
-
   const schemaTags = schemas
     .map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`)
     .join('\n  ');
@@ -435,6 +431,7 @@ export function renderPage({
             <li><a href="${prefix}manufacturing/">Manufacturing</a></li>
             <li><a href="${prefix}projects/">Projects</a></li>
             <li><a href="${prefix}offers/">Offers</a></li>
+            <li><a href="${prefix}service-areas/">Service Areas</a></li>
             <li><a href="${prefix}contact-us/">Contact Us</a></li>
             <li><a href="${prefix}noor-web/">Noor Web</a></li>
           </ul>
@@ -468,16 +465,6 @@ export function renderPage({
             <li><strong>GSTIN (Supplied):</strong> ${escapeHtml(BIZ.gstin)}</li>
           </ul>
         </div>
-      </div>
-
-      <div class="footer-districts">
-        <div class="cluster" style="justify-content:space-between;">
-          <h3 class="footer-heading" style="margin:0;">Service Areas Across Jharkhand</h3>
-          <a href="${prefix}service-areas/" style="font-size:0.86rem;font-weight:700;color:var(--color-yellow);">View Service Areas Hub &rarr;</a>
-        </div>
-        <ul class="footer-districts__grid">
-          ${footerDistrictItems}
-        </ul>
       </div>
 
       <div class="footer-bottom">
